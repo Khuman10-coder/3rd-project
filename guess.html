@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number Guessing Game</title>
+    <style>
+       h1,h2{
+          text-align: center;
+       }
+       .abs{
+        font-size: larger;
+        
+        border:2px solid grey ;
+         box-shadow:1px  cadetblue ;
+         margin: 60px 2px;
+       }
+       p{
+        text-align: center;
+       }
+       input{
+        text-align: center;
+        width:140px ;
+       }
+       button{
+        text-align: center;
+        margin: 2px 29px;
+       }
+       .aaa{
+        margin: 2px 600px;
+       }
+    
+    </style>
+</head>
+<body>
+
+    <h1>Guess the Number</h1>
+  <div class="abs">
+    <p>I am thinking of a number between <b>1 and 100</b>.</p>
+    <p>Guess it!</p>    <br> <br> <br>
+<div class="aaa">
+    <input type="number"  id="guess" min="1" max="100" placeholder="Enter your guess" onkeydown="if(event.key === 'Enter')checkGuess()">
+    <br> <br> <button onclick="checkGuess()">Guess</button>
+   </div>
+    <h2 id="result"></h2>
+    <p id="attempts">Attempts: 0</p>
+
+    <script>
+        let secretNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+
+        function checkGuess() {
+
+            let userGuess = Number(document.getElementById("guess").value);
+
+            if (userGuess < 1 || userGuess > 100 || isNaN(userGuess)) {
+                document.getElementById("result").innerHTML =
+                    " Please enter a number between 1 and 100.";
+                return;
+            }
+
+            attempts++;
+
+            if (userGuess < secretNumber) {
+                document.getElementById("result").innerHTML =
+                    " Higher!";
+            }
+            else if (userGuess > secretNumber) {
+                document.getElementById("result").innerHTML =
+                    " Lower!";
+            }
+            else {
+                document.getElementById("result").innerHTML =
+                    " Congratulations! You guessed the number in " + attempts + " attempts!";
+            }
+
+            document.getElementById("attempts").innerHTML =
+                "Attempts: " + attempts;
+
+            document.getElementById("guess").value = "";
+            document.getElementById("guess").focus();
+        }
+    </script>
+</div>
+</body>
+</html>
